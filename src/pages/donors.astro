@@ -1,0 +1,236 @@
+---
+import Base from "../layouts/Base.astro";
+import Cite from "../components/Cite.astro";
+import data from "../data/donors.json";
+
+const routeLabel: Record<string, string> = {
+  direct: "Direct apply",
+  partner: "Via partner",
+  limited: "Government, invitation or contact only",
+};
+const focusLabel: Record<string, string> = { education: "Education-led", broad: "Broad focus" };
+const checkedDate = new Date(data.lastChecked + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+<Base title="Donor Directory" description="25 funders for learning outcomes in Ghana in a 10:10:5 structure — Traditional, Informal and Multilateral — with who can apply, funding type and each funder's official route.">
+  <header class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Share · Donor Directory</p>
+      <h1>Donor directory: 25 funders for learning outcomes in Ghana</h1>
+      <p class="lede">Each funder supports basic education, literacy, numeracy, teacher training or school learning infrastructure in Ghana or sub-Saharan Africa. Check <strong style="color:#fff">who can apply</strong> first, then follow the official link.</p>
+      <p class="hero-counts" aria-label="Directory structure">
+        {data.categories.map((c) => <span><strong style="color:#fff">{c.count}</strong> {c.label}</span>)}
+      </p>
+    </div>
+  </header>
+
+  <section class="section section--cream start" aria-labelledby="start-heading">
+    <div class="container start__inner">
+      <div class="prose">
+        <h2 id="start-heading">Where to start</h2>
+        <p>Small NGOs and schools usually do best with funders that accept direct proposals, such as Ghana School Aid, the U.S. Embassy Self-Help Program, KGL Foundation and Ardent Africa. Many bilateral and multilateral funds work only through governments or partners. Use the <strong>Direct apply</strong> filter to see the funders you can approach yourself.</p>
+      </div>
+      <div class="card start__card">
+        <h3>How we checked</h3>
+        <p>The group researched these funders <Cite id="learnlink-2026" />. On {checkedDate} we opened every official link and labelled it by what it actually offers. A working link does not mean a call is open. Always confirm deadlines and eligibility with the funder.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section directory" aria-labelledby="dir-heading">
+    <div class="container">
+      <h2 id="dir-heading" class="visually-hidden">Funders</h2>
+
+      <div class="filters" id="filters" hidden>
+        <fieldset class="filters__group">
+          <legend>Category</legend>
+          <div class="seg" role="group" aria-label="Category">
+            <button type="button" class="seg__btn" data-cat="all" aria-pressed="true">All <span class="seg__n">{data.donors.length}</span></button>
+            {data.categories.map((c) => (
+              <button type="button" class="seg__btn" data-cat={c.id} aria-pressed="false">{c.label} <span class="seg__n">{c.count}</span></button>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset class="filters__group">
+          <legend>Filter <span class="note">(combine any)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="focus" value="education" /> <span>Education-led</span></label>
+            <label class="chip"><input type="checkbox" name="focus" value="broad" /> <span>Broad focus</span></label>
+            <label class="chip"><input type="checkbox" name="route" value="direct" /> <span>Direct Apply</span></label>
+            <label class="chip"><input type="checkbox" name="route" value="partner" /> <span>Via Partner</span></label>
+          </div>
+        </fieldset>
+        <div class="filters__status">
+          <p id="result-count" role="status" aria-live="polite" class="count">Showing all {data.donors.length} funders</p>
+          <button type="button" class="btn btn--secondary btn--small" id="clear-filters">Clear filters</button>
+        </div>
+      </div>
+
+      <div id="empty" class="empty card" hidden>
+        <h3>No funders match these filters</h3>
+        <p>Try removing a filter or choosing “All” categories.</p>
+        <button type="button" class="btn btn--primary" data-clear>Clear filters</button>
+      </div>
+
+      {data.categories.map((c) => (
+        <section class="cat" data-cat-section={c.id} aria-labelledby={`cat-${c.id}`}>
+          <h2 id={`cat-${c.id}`} class="cat__title">{c.label} <span>· {c.count} funders</span></h2>
+          <p class="cat__desc">{c.description}</p>
+          <ul class="donors" role="list">
+            {data.donors.filter((x) => x.category === c.id).map((x) => (
+              <li class="donor" id={`donor-${x.no}`} data-cat={x.category} data-focus={x.focusType} data-route={x.route}>
+                <article aria-labelledby={`donor-${x.no}-name`}>
+                  <header class="donor__head">
+                    <span class="donor__no" aria-hidden="true">{x.no}</span>
+                    <div>
+                      <h3 id={`donor-${x.no}-name`}><span class="visually-hidden">{x.no}. </span>{x.name}</h3>
+                      <p class="donor__origin">{x.origin}</p>
+                      <p class="tags">
+                        <span class={`tag tag--${x.focusType}`}>{focusLabel[x.focusType]}</span>
+                        <span class={`tag tag--route-${x.route}`}>{routeLabel[x.route]}</span>
+                      </p>
+                    </div>
+                  </header>
+
+                  <div class="donor__who">
+                    <h4>Who can apply?</h4>
+                    <p>{x.whoCanApply}</p>
+                  </div>
+
+                  <div class="donor__action">
+                    <a class="btn btn--primary" href={x.link.url} target="_blank" rel="noopener">
+                      {x.link.label}<span class="visually-hidden"> — {x.name} (opens official site in a new tab)</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    <p class="donor__route"><strong>How:</strong> {x.routeNote}</p>
+                  </div>
+
+                  <dl class="facts">
+                    <div><dt>Focus</dt><dd>{x.focus}</dd></div>
+                    <div><dt>Why it matters for learning in Ghana</dt><dd>{x.relevance}</dd></div>
+                    <div><dt>Funding type</dt><dd>{x.fundingType}</dd></div>
+                    {x.amount && <div><dt>Amount</dt><dd>{x.amount}</dd></div>}
+                    <div><dt>Status when checked</dt><dd>{x.status}</dd></div>
+                  </dl>
+                  {x.flag && <p class="flag"><strong>Note:</strong> {x.flag}. The group is confirming whether to merge these entries.</p>}
+                  <p class="checked">{x.checked}{x.suppliedUrl && <> Originally supplied link: <span class="url">{x.suppliedUrl}</span>.</>}</p>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-counts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0 0; }
+  .hero-counts span { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 0.3rem 0.9rem; }
+  .start__inner { display: grid; gap: 1.5rem; grid-template-columns: 1.4fr 1fr; align-items: start; }
+  @media (max-width: 860px) { .start__inner { grid-template-columns: 1fr; } }
+  .start__card { font-size: 0.97rem; }
+
+  .filters { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 1.1rem; margin-bottom: 2rem; display: grid; gap: 0.9rem; }
+  .filters[hidden] { display: none; }
+  .filters__group { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .filters legend { font-weight: 700; color: var(--navy); font-size: 0.9rem; margin-bottom: 0.4rem; padding: 0; }
+  .seg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .seg__btn { font: inherit; font-weight: 600; font-size: 0.95rem; min-height: 44px; padding: 0.45rem 0.9rem; border-radius: 8px; border: 2px solid var(--navy); background: var(--white); color: var(--navy); cursor: pointer; }
+  .seg__btn[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+  .seg__n { font-size: 0.8rem; opacity: 0.85; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip { position: relative; display: inline-flex; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 0.95rem; border-radius: 999px; border: 2px solid var(--line); background: var(--sky); color: var(--navy); font-weight: 600; font-size: 0.95rem; }
+  .chip input:checked + span { background: var(--orange); border-color: var(--orange); color: var(--navy); }
+  .chip input:checked + span::before { content: "✓ "; white-space: pre; }
+  .chip input:focus-visible + span { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .filters__status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; border-top: 1px solid var(--line); padding-top: 0.75rem; }
+  .count { margin: 0; font-weight: 700; color: var(--navy); }
+  .btn--small { min-height: 40px; padding: 0.4rem 0.9rem; font-size: 0.92rem; }
+  @media (max-width: 700px) {
+    .filters { position: static; }
+  }
+
+  .empty { text-align: center; margin-bottom: 2rem; }
+  .empty[hidden] { display: none; }
+  .cat { margin-bottom: 2.75rem; }
+  .cat[hidden] { display: none; }
+  .cat__title { border-bottom: 3px solid var(--orange); padding-bottom: 0.4rem; margin-bottom: 0.3rem; }
+  .cat__title span { font-family: var(--font-body); font-size: 1rem; color: var(--muted); font-weight: 600; }
+  .cat__desc { color: var(--muted); margin-bottom: 1.2rem; }
+  .donors { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .donors li + li { margin-top: 0; }
+  .donor { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem 1.25rem; display: flex; }
+  .donor[hidden] { display: none; }
+  .donor article { display: flex; flex-direction: column; gap: 0.9rem; width: 100%; }
+  .donor__head { display: grid; grid-template-columns: auto 1fr; gap: 0.8rem; align-items: start; }
+  .donor__no { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--navy); color: var(--white); font-weight: 700; font-family: var(--font-head); }
+  .donor h3 { margin: 0 0 0.15rem; font-size: 1.12rem; }
+  .donor__origin { margin: 0 0 0.4rem; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; }
+  .tag { font-size: 0.78rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid var(--line); background: var(--sky); color: var(--navy); }
+  .tag--education { background: #e3f0e8; border-color: #b9d8c4; color: #1f5132; }
+  .tag--route-direct { background: #fde6d1; border-color: #f5b47a; color: #6b3200; }
+  .tag--route-limited { background: #eceff3; color: #3d4757; }
+  .donor__who { background: var(--sky); border-radius: 8px; padding: 0.8rem 0.95rem; }
+  .donor__who h4 { margin: 0 0 0.25rem; font-family: var(--font-body); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .donor__who p { margin: 0; }
+  .donor__action .btn { width: 100%; }
+  .donor__route { font-size: 0.93rem; margin: 0.5rem 0 0; }
+  .facts { margin: 0; font-size: 0.95rem; display: grid; gap: 0.5rem; }
+  .facts dt { font-weight: 700; color: var(--navy); font-size: 0.85rem; }
+  .facts dd { margin: 0; }
+  .flag { background: var(--cream); border-left: 4px solid var(--orange); padding: 0.5rem 0.75rem; font-size: 0.92rem; margin: 0; }
+  .checked { font-size: 0.82rem; color: var(--muted); margin: auto 0 0; border-top: 1px solid var(--line); padding-top: 0.6rem; }
+  .url { word-break: break-all; }
+</style>
+
+<script>
+  const filters = document.getElementById("filters");
+  const cards = Array.from(document.querySelectorAll<HTMLElement>(".donor"));
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-cat-section]"));
+  const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".seg__btn"));
+  const boxes = Array.from(document.querySelectorAll<HTMLInputElement>(".chips input"));
+  const count = document.getElementById("result-count");
+  const empty = document.getElementById("empty");
+  const total = cards.length;
+  let cat = "all";
+
+  function apply() {
+    const focus = boxes.filter((b) => b.name === "focus" && b.checked).map((b) => b.value);
+    const route = boxes.filter((b) => b.name === "route" && b.checked).map((b) => b.value);
+    let shown = 0;
+    for (const card of cards) {
+      const ok = (cat === "all" || card.dataset.cat === cat)
+        && (focus.length === 0 || focus.includes(card.dataset.focus!))
+        && (route.length === 0 || route.includes(card.dataset.route!));
+      card.hidden = !ok;
+      if (ok) shown++;
+    }
+    for (const s of sections) s.hidden = !s.querySelector(".donor:not([hidden])");
+    const active = cat !== "all" || focus.length + route.length > 0;
+    if (count) count.textContent = active ? `Showing ${shown} of ${total} funders` : `Showing all ${total} funders`;
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  function clearAll() {
+    cat = "all";
+    catButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === "all")));
+    boxes.forEach((b) => (b.checked = false));
+    apply();
+  }
+
+  if (filters) {
+    filters.hidden = false;
+    catButtons.forEach((btn) => btn.addEventListener("click", () => {
+      cat = btn.dataset.cat || "all";
+      catButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      apply();
+    }));
+    boxes.forEach((b) => b.addEventListener("change", apply));
+    document.getElementById("clear-filters")?.addEventListener("click", clearAll);
+    document.querySelector("[data-clear]")?.addEventListener("click", () => { clearAll(); catButtons[0]?.focus(); });
+    apply();
+  }
+</script>

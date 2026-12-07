@@ -1,0 +1,40 @@
+{
+  "_about": "Student team profiles. Photos supplied by the group in the website moodboard. Keep bios to the group's own wording where possible.",
+  "members": [
+    {
+      "id": "loretta",
+      "name": "Loretta",
+      "role": "Lead, LearnLink Foundation",
+      "photo": "/images/team/loretta.jpg",
+      "bio": "Loretta oversees the day-to-day running of LearnLink Foundation. She coordinates the team, assigns and follows up on tasks, and tracks every deadline from the website draft to final publishing. She also reviews each member’s work before it goes on the site, making sure it is accurate, dated, sourced and consistent in voice and branding."
+    },
+    {
+      "id": "kellen",
+      "name": "Kellen",
+      "role": "Grants Manager",
+      "photo": "/images/team/kellen.jpg",
+      "bio": "Kellen leads the donor directory, identifying donors relevant to deprived basic schools in Ghana and sorting them into traditional, informal/non-traditional and multilateral categories. Kellen checks each donor for evidence of past giving in Ghana, assigns fit ratings with a one-line reason and makes sure every entry is dated and sourced."
+    },
+    {
+      "id": "patience",
+      "name": "Patience",
+      "role": "Research & Data Lead",
+      "photo": "/images/team/patience.jpg",
+      "bio": "Patience leads research and data for the project. She builds The Challenge page with clear facts and figures on learning problems in deprived basic schools. She also checks donor rules and funding fit with the team to make sure the project matches what donors want."
+    },
+    {
+      "id": "fafali",
+      "name": "Fafali",
+      "role": "Partnerships & Stakeholder Lead",
+      "photo": "/images/team/fafali.jpg",
+      "bio": "Fafali manages partnerships, guest speakers and project timelines. She runs the Featured Organisation page, including the guest profile and presentation video, thanks and updates the resource person, and keeps the team on track."
+    },
+    {
+      "id": "akosua",
+      "name": "Akosua",
+      "role": "Content & Records Lead",
+      "photo": "/images/team/akosua.jpg",
+      "bio": "Akosua handles writing and records for the site. She writes the guest talk summary and the Lessons page, and gathers all references for the Sources page so every claim is backed up."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+---
+import Base from "../layouts/Base.astro";
+import Cite from "../components/Cite.astro";
+import video from "../data/video.json";
+const fmt = (s: number) => {
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = Math.floor(s % 60);
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}` : `${m}:${String(sec).padStart(2, "0")}`;
+};
+---
+<Base title="Videos" description={`Full guest presentation (${video.durationLabel}) by Raphael Bandim of Pencils of Promise Ghana on the fundraising landscape for education NGOs, with a summary and chapter links.`}>
+  <header class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Share · Videos</p>
+      <h1>Hear it from the field</h1>
+      <p class="lede">The full recording of the guest presentation to the LearnLink Foundation group by Raphael Bandim, Programmes Manager at Pencils of Promise Ghana.</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="video-heading">
+    <div class="container video-layout">
+      <div class="player">
+        <h2 id="video-heading">Full guest presentation</h2>
+        <p class="meta">
+          <span><strong>Duration:</strong> {video.durationLabel}</span>
+          <span><strong>Recorded:</strong> {video.recordedLabel}</span>
+          <span><strong>File:</strong> MP4, {video.sizeLabel}</span>
+        </p>
+        <div class="frame">
+          <video id="presentation" controls playsinline preload="metadata" width={video.width} height={video.height}
+            aria-describedby="video-summary">
+            <source src={video.src} type="video/mp4" />
+            {video.captions && <track kind="captions" src={video.captions} srclang="en" label="English (auto-generated, names reviewed)" />}
+            <p>Your browser cannot play this video here. <a href={video.src}>Open the video file</a>.</p>
+          </video>
+        </div>
+        <p class="file-link"><a href={video.src}>Open video file</a> <span class="note">(MP4, {video.sizeLabel}; plays in your browser)</span></p>
+        <p class="note">The recording is an online meeting. Slides appear on screen with the speaker’s camera alongside; attendees’ display names may be visible.</p>
+      </div>
+
+      <aside class="summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Summary</h2>
+        <div id="video-summary">
+          {video.summary.map((p) => <p>{p}</p>)}
+        </div>
+        <p class="note">Summary written by the LearnLink group from the recording <Cite id="bandim-2026" />.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--sky" aria-labelledby="chapters-heading">
+    <div class="container">
+      <h2 id="chapters-heading">Jump to a section</h2>
+      <p class="prose">Select a time to move the player there. Times are approximate.</p>
+      <ol class="chapters" role="list">
+        {video.chapters.map((c) => (
+          <li>
+            <a class="chapter" href="#presentation" data-seek={c.t}>
+              <span class="chapter__t">{fmt(c.t)}</span>
+              <span>{c.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-heading">
+    <div class="container prose">
+      <h2 id="more-heading">Go further</h2>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/featured">Read the Pencils of Promise profile</a>
+        <a class="btn btn--secondary" href="/lessons">See the nine lessons</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .video-layout { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 960px) { .video-layout { grid-template-columns: 1fr; } }
+  .meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.95rem; margin-bottom: 0.9rem; }
+  .frame { background: #000; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+  .file-link { margin: 0.9rem 0 0.4rem; font-weight: 700; }
+  .summary { background: var(--cream); border-radius: var(--radius); padding: 1.35rem 1.4rem; border-top: 5px solid var(--orange); }
+  .chapters { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .chapters li + li { margin-top: 0; }
+  .chapter { display: flex; gap: 0.8rem; align-items: baseline; background: var(--white); border-radius: 8px; padding: 0.7rem 0.9rem; text-decoration: none; color: var(--slate); border: 1px solid var(--line); min-height: 48px; }
+  .chapter:hover { border-color: var(--navy); color: var(--navy); }
+  .chapter__t { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--navy); min-width: 3.6rem; }
+</style>
+
+<script>
+  const v = document.getElementById("presentation") as HTMLVideoElement | null;
+  // Deep links such as /videos?t=674#presentation cue the player without autoplaying.
+  const start = Number(new URLSearchParams(location.search).get("t"));
+  if (v && start > 0) {
+    const cue = () => { v.currentTime = start; };
+    if (v.readyState >= 1) cue(); else v.addEventListener("loadedmetadata", cue, { once: true });
+  }
+  document.querySelectorAll<HTMLAnchorElement>("[data-seek]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (!v) return;
+      e.preventDefault();
+      const t = Number(a.dataset.seek || 0);
+      const go = () => { v.currentTime = t; v.play().catch(() => {}); };
+      if (v.readyState >= 1) go(); else { v.addEventListener("loadedmetadata", go, { once: true }); v.load(); }
+      v.scrollIntoView({ block: "center" });
+      v.focus();
+    });
+  });
+</script>

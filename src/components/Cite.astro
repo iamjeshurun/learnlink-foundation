@@ -1,0 +1,9 @@
+---
+import refs from "../data/references.json";
+interface Props { id: string; prefix?: string; suffix?: string }
+const { id, prefix, suffix } = Astro.props;
+const all = [...refs.published, ...refs.unpublished];
+const ref = all.find((r) => r.id === id);
+if (!ref) throw new Error(`Unknown reference id: ${id}`);
+---
+<span class="cite">({prefix && `${prefix} `}<a href={`/sources#${id}`}>{ref.cite}</a>{suffix && `, ${suffix}`})</span>

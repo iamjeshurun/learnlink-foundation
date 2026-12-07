@@ -1,0 +1,115 @@
+{
+  "_about": "Guest presentation video. Duration and size measured from public/media/learnlink-presentation.mp4 (1:01:37.5, 73,879,240 bytes, 1920x1080 H.264 + AAC). Chapter times are seconds from the start.",
+  "src": "/media/learnlink-presentation.mp4",
+  "captions": null,
+  "width": 1920,
+  "height": 1080,
+  "durationSeconds": 3697.5,
+  "durationLabel": "1 hr 1 min 37 s",
+  "sizeLabel": "74 MB",
+  "recordedLabel": "13 November 2026",
+  "summary": [
+    "Raphael Bandim, Programmes Manager at Pencils of Promise, introduces the organisation’s work in Ghana: teacher support for literacy, water, sanitation and hygiene in schools, and classroom blocks.",
+    "He explains the main types of donor funding and donor categories, from local philanthropists and corporate CSR to bilateral and multilateral agencies, and advises small NGOs to start local and build their governance before approaching large donors.",
+    "The core of the talk covers donor compliance in Ghana: registering as a company limited by guarantee, holding an NPO licence, keeping audited accounts and written policies, and following every instruction in a call. He closes with how Pencils of Promise reports to donors and keeps its programmes going: diversified funding, a 20% in-kind community contribution and a contingency reserve.",
+    "In the questions that follow, he covers how to present results to donors, turning down grants that do not fit your mission, what to do when a donor stops funding, how MPs and district assemblies can cover a community’s 20% contribution, handling cost and exchange-rate changes, which policies Ghanaian law requires, and working with several donors at once."
+  ],
+  "chapters": [
+    {
+      "t": 0,
+      "title": "Welcome from the LearnLink group"
+    },
+    {
+      "t": 67,
+      "title": "Speaker introduction"
+    },
+    {
+      "t": 114,
+      "title": "About Pencils of Promise and its programmes"
+    },
+    {
+      "t": 385,
+      "title": "Types of donor funding"
+    },
+    {
+      "t": 553,
+      "title": "Main donor categories"
+    },
+    {
+      "t": 674,
+      "title": "Advice for small NGOs: start local"
+    },
+    {
+      "t": 719,
+      "title": "Pencils of Promise’s funders"
+    },
+    {
+      "t": 930,
+      "title": "Fundraising in Ghana: CSR, assemblies and MPs"
+    },
+    {
+      "t": 988,
+      "title": "Fundraising experience and lessons learnt"
+    },
+    {
+      "t": 1161,
+      "title": "Donor compliance and registration"
+    },
+    {
+      "t": 1399,
+      "title": "Being an NGO in good standing; due-diligence checklist"
+    },
+    {
+      "t": 1456,
+      "title": "Following call instructions and deadlines"
+    },
+    {
+      "t": 1665,
+      "title": "Strategies to attract and keep donors"
+    },
+    {
+      "t": 1810,
+      "title": "Common compliance mistakes"
+    },
+    {
+      "t": 1867,
+      "title": "Reporting, monitoring and evaluation"
+    },
+    {
+      "t": 2052,
+      "title": "Financial sustainability and future strategies"
+    },
+    {
+      "t": 2221,
+      "title": "Questions: communicating results to donors"
+    },
+    {
+      "t": 2451,
+      "title": "Q&A: when donor conditions don’t fit your mission"
+    },
+    {
+      "t": 2612,
+      "title": "Q&A: when a donor stops funding"
+    },
+    {
+      "t": 2798,
+      "title": "Q&A: working with MPs and district assemblies"
+    },
+    {
+      "t": 2965,
+      "title": "Q&A: when costs or exchange rates change"
+    },
+    {
+      "t": 3118,
+      "title": "Q&A: which policies the law requires"
+    },
+    {
+      "t": 3243,
+      "title": "Q&A: working with more than one donor"
+    },
+    {
+      "t": 3394,
+      "title": "Closing summary and thanks"
+    }
+  ]
+}

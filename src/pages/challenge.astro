@@ -1,0 +1,150 @@
+---
+import Base from "../layouts/Base.astro";
+import Cite from "../components/Cite.astro";
+import donorData from "../data/donors.json";
+const d = donorData.donors;
+const partnerOrLimited = d.filter((x) => x.route !== "direct").length;
+---
+<Base title="The Challenge" description="Ghana has largely solved access to school, but learning has not kept up. The evidence on learning outcomes, and why small organisations working on the gap struggle to get funded.">
+  <header class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Learn · The Challenge</p>
+      <h1>Ghana’s classrooms are full. Learning is not keeping up.</h1>
+      <p class="lede">Almost every child now starts school. Too many are not yet learning to read and count well. Here is the evidence, and why the organisations closest to the problem find it hard to get funded.</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="problem-heading">
+    <div class="container prose">
+      <h2 id="problem-heading">The problem in brief</h2>
+      <p>Ghana has largely solved access to school. Gross enrolment reached 99.6% at primary level and 98.4% at junior high school in 2022/23 <Cite id="unicef-ghana-2026" />.</p>
+      <p>Learning has not followed. In the 2024 National Standardized Test, 45.27% of learners were below basic proficiency in Mathematics and 50.33% in English <Cite id="unicef-ghana-2026" prefix="NaCCA, 2024, as cited in" />.</p>
+      <p>The gap is widest outside the cities. In the 2016 National Education Assessment, 26% of rural Primary 4 pupils were proficient in English, against 54% of urban pupils <Cite id="adamba-2026" />. Around one in five districts also faces severe teacher shortages <Cite id="unicef-ghana-2026" />.</p>
+    </div>
+  </section>
+
+  <section class="section section--sky" aria-labelledby="evidence-heading">
+    <div class="container">
+      <h2 id="evidence-heading">The evidence, point by point</h2>
+      <p class="prose">Each figure is labelled with its year, who it covers, what it measures and what kind of source it comes from, so you can quote it accurately in a proposal.</p>
+
+      <ol class="evidence" role="list">
+        <li class="ev" id="enrolment">
+          <p class="ev__kind">National administrative data</p>
+          <p class="ev__stat">99.6% <span>primary</span> · 98.4% <span>junior high</span></p>
+          <h3>Gross enrolment is close to universal</h3>
+          <dl class="ev__meta">
+            <div><dt>Year</dt><dd>2022/23 school year</dd></div>
+            <div><dt>Population</dt><dd>Primary and junior high school, national</dd></div>
+            <div><dt>Measure</dt><dd>Gross enrolment rate</dd></div>
+          </dl>
+          <p class="ev__src">Source: <Cite id="unicef-ghana-2026" /></p>
+        </li>
+
+        <li class="ev" id="nst-2024">
+          <p class="ev__kind">National assessment</p>
+          <p class="ev__stat">45.27% <span>Maths</span> · 50.33% <span>English</span></p>
+          <h3>About half of learners tested were below basic proficiency</h3>
+          <dl class="ev__meta">
+            <div><dt>Year</dt><dd>2024</dd></div>
+            <div><dt>Population</dt><dd>Learners sitting the National Standardized Test</dd></div>
+            <div><dt>Measure</dt><dd>Share below basic proficiency</dd></div>
+          </dl>
+          <p class="ev__src">Source: NaCCA (2024), as reported by <Cite id="unicef-ghana-2026" /></p>
+        </li>
+
+        <li class="ev" id="teachers">
+          <p class="ev__kind">National study</p>
+          <p class="ev__stat">~20% <span>of districts</span></p>
+          <h3>Severe teacher shortages in around one in five districts</h3>
+          <p>The report places this alongside an average primary pupil–teacher ratio above the Ministry of Education’s target of 35:1. Ratios are among the highest in North-East (48:1), Savannah (41:1) and Northern (39:1) regions, and shortages are most severe in rural schools.</p>
+          <dl class="ev__meta">
+            <div><dt>Year</dt><dd>Teachers for All Ghana report, launched July 2026</dd></div>
+            <div><dt>Population</dt><dd>Public basic schools, by district and region</dd></div>
+            <div><dt>Measure</dt><dd>Teacher shortage; pupil–teacher ratio</dd></div>
+          </dl>
+          <p class="ev__src">Source: <Cite id="unicef-ghana-2026" /></p>
+        </li>
+
+        <li class="ev" id="rural-urban">
+          <p class="ev__kind">Rural–urban comparison · national assessment</p>
+          <p class="ev__stat">26% <span>rural</span> vs 54% <span>urban</span></p>
+          <h3>Rural pupils are far less likely to be proficient</h3>
+          <p>Primary 4 English proficiency: 26% rural, 54% urban. Primary 4 Mathematics proficiency: 14% rural, 33% urban.</p>
+          <dl class="ev__meta">
+            <div><dt>Year</dt><dd>2016 National Education Assessment</dd></div>
+            <div><dt>Population</dt><dd>Primary 4 pupils, rural and urban</dd></div>
+            <div><dt>Measure</dt><dd>Share proficient</dd></div>
+          </dl>
+          <p class="ev__src">Source: NEA 2016, as reported by <Cite id="adamba-2026" /></p>
+        </li>
+
+        <li class="ev" id="galop">
+          <p class="ev__kind">Project target</p>
+          <p class="ev__stat">10,000+ <span>schools</span></p>
+          <h3>A national project focused on the lowest-performing schools</h3>
+          <p>The Ghana Accountability for Learning Outcomes Project (GALOP) targeted over 10,000 of the lowest-performing public basic schools across 261 districts in all 16 regions for intensive support.</p>
+          <dl class="ev__meta">
+            <div><dt>Year</dt><dd>Presentation undated</dd></div>
+            <div><dt>Population</dt><dd>Lowest-performing public basic schools</dd></div>
+            <div><dt>Measure</dt><dd>Number of schools targeted (a target, not an outcome)</dd></div>
+          </dl>
+          <p class="ev__src">Source: <Cite id="world-bank-galop" /></p>
+        </li>
+
+        <li class="ev ev--hope" id="dl-plus">
+          <p class="ev__kind">Programme-specific outcome · randomised evaluation</p>
+          <p class="ev__stat">49% → 36% <span>English</span> · 68% → 31% <span>Maths</span></p>
+          <h3>What works: targeted teaching cut the share of struggling learners</h3>
+          <p>In schools using Differentiated Learning Plus (DL+), the share of students below basic in English fell from 49% to 36%, and in Maths from 68% to 31%, between baseline and endline. These results apply to the evaluated programme schools, not to Ghana as a whole.</p>
+          <dl class="ev__meta">
+            <div><dt>Year</dt><dd>Three-year evaluation from 2023; published May 2026</dd></div>
+            <div><dt>Population</dt><dd>Primary pupils in 160 DL+ schools (compared with 160 comparison schools)</dd></div>
+            <div><dt>Measure</dt><dd>Share below basic, baseline to endline</dd></div>
+          </dl>
+          <p class="ev__src">Source: <Cite id="unicef-2026" /></p>
+        </li>
+      </ol>
+      <p class="note prose">Poverty is also linked to learning gaps. We have left out a figure comparing the poorest and richest households until its original study can be confirmed.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gap-heading">
+    <div class="container split">
+      <div class="prose">
+        <p class="eyebrow">The funding gap</p>
+        <h2 id="gap-heading">Why small organisations struggle to get funded</h2>
+        <p>The organisations closest to this problem are often small. Donors expect registration, audited accounts and written policies before they read a proposal. In Ghana, a non-profit must be incorporated as a company limited by guarantee and licensed by the Non-Profit Organisations Secretariat <Cite id="npos-registration" />.</p>
+        <p>Many large funders work only through governments or partners. In our directory, {partnerOrLimited} of {d.length} funders do not take applications directly from Ghanaian schools or NGOs <Cite id="learnlink-2026" />.</p>
+        <p>Traditional aid is also tightening. Our guest speaker described shrinking traditional donor funds and greater competition for what remains <Cite id="bandim-2026" />.</p>
+      </div>
+      <aside class="card card--cream">
+        <h3>Where to start</h3>
+        <p>Use the evidence above to frame your proposal, then find funders whose rules fit your organisation.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/donors">Browse the donor directory</a>
+          <a class="btn btn--secondary" href="/lessons">Read the lessons</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .evidence { list-style: none; padding: 0; margin: 1.75rem 0 1.25rem; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); counter-reset: ev; }
+  .evidence li + li { margin-top: 0; }
+  .ev { background: var(--white); border-radius: var(--radius); padding: 1.35rem 1.4rem; box-shadow: var(--shadow); border-top: 5px solid var(--navy); counter-increment: ev; position: relative; }
+  .ev--hope { border-top-color: var(--orange); background: var(--cream); }
+  .ev__kind { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.5rem; }
+  .ev__kind::before { content: counter(ev) " · "; color: #b35400; }
+  .ev__stat { font-family: var(--font-head); font-weight: 700; font-size: 1.45rem; color: var(--navy); line-height: 1.3; margin-bottom: 0.5rem; }
+  .ev__stat span { font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+  .ev h3 { font-size: 1.08rem; }
+  .ev__meta { margin: 0 0 0.75rem; font-size: 0.92rem; border-top: 1px solid var(--line); padding-top: 0.6rem; }
+  .ev__meta div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; padding: 0.15rem 0; }
+  .ev__meta dt { font-weight: 700; color: var(--navy); }
+  .ev__meta dd { margin: 0; }
+  .ev__src { font-size: 0.92rem; margin: 0; }
+  .split { display: grid; gap: 2rem; grid-template-columns: 1.4fr 1fr; align-items: start; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+</style>

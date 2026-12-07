@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import refs from "../data/references.json";
+import data from "../data/donors.json";
+
+const byAuthor = (a: { html: string }, b: { html: string }) => a.html.localeCompare(b.html, "en-GB");
+const published = [...refs.published].sort(byAuthor);
+const unpublished = [...refs.unpublished].sort(byAuthor);
+const portals = [...data.donors].sort((a, b) => (a.refAuthor + a.refTitle).localeCompare(b.refAuthor + b.refTitle, "en-GB"));
+const checked = new Date(data.lastChecked + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const isExternal = (u: string) => /^https?:/.test(u);
+---
+<Base title="Sources" description="APA 7 reference list for the LearnLink Foundation site: learning-outcomes evidence, Ghanaian regulation, donor portals, and the group's unpublished research and guest presentation.">
+  <header class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Sources</p>
+      <h1>Sources</h1>
+      <p class="lede">Every figure on this site links here. References follow APA 7th edition. Published sources are listed separately from the group’s own unpublished research.</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="pub-heading">
+    <div class="container prose">
+      <h2 id="pub-heading">Published references</h2>
+      <ol class="refs" role="list">
+        {published.map((r) => (
+          <li id={r.id} tabindex="-1">
+            <p><Fragment set:html={r.html} /> <a href={r.url} class="ref-url" target="_blank" rel="noopener">{r.url}</a></p>
+            {r.note && <p class="note">{r.note}</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--cream" aria-labelledby="unpub-heading">
+    <div class="container prose">
+      <h2 id="unpub-heading">Unpublished student research and guest materials</h2>
+      <p>These sources were produced for, or presented to, the student group. They have not been published elsewhere.</p>
+      <ol class="refs" role="list">
+        {unpublished.map((r) => (
+          <li id={r.id} tabindex="-1">
+            <p><Fragment set:html={r.html} /> {isExternal(r.url) ? <a href={r.url} class="ref-url">{r.url}</a> : <a href={r.url}>View on this site</a>}</p>
+            {r.note && <p class="note">{r.note}</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="portal-heading">
+    <div class="container prose">
+      <h2 id="portal-heading">Donor portals</h2>
+      <p>Official pages for the 25 funders in the <a href="/donors">Donor Directory</a>. Each page was opened on {checked}; the retrieval date is shown because these pages change.</p>
+      <ol class="refs refs--compact" role="list" id="donor-portals">
+        {portals.map((x) => (
+          <li>
+            <p>{x.refAuthor}. (n.d.). <em>{x.refTitle}</em>. Retrieved {checked}, from <a href={x.link.url} class="ref-url" target="_blank" rel="noopener">{x.link.url}</a> <span class="note">— <a href={`/donors#donor-${x.no}`}>directory entry {x.no}</a></span></p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .refs { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+  .refs li { padding: 0.9rem 0 0.9rem 2rem; text-indent: -2rem; border-bottom: 1px solid var(--line); }
+  .refs li + li { margin-top: 0; }
+  .refs li p { margin: 0; }
+  .refs li .note { text-indent: 0; margin-top: 0.35rem; }
+  .refs li:target { background: var(--cream); outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 6px; }
+  .refs--compact li { padding-block: 0.6rem; font-size: 0.96rem; }
+  .ref-url { word-break: break-all; }
+</style>

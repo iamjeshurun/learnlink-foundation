@@ -1,0 +1,108 @@
+---
+import "@fontsource/merriweather/700.css";
+import "@fontsource/open-sans/400.css";
+import "@fontsource/open-sans/600.css";
+import "@fontsource/open-sans/700.css";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const fullTitle = title === "Home" ? "LearnLink Foundation — Linking Ghana’s learning NGOs to the donors who fund them" : `${title} | LearnLink Foundation`;
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/challenge", label: "The Challenge" },
+  { href: "/donors", label: "Donor Directory" },
+  { href: "/featured", label: "Featured Org" },
+  { href: "/lessons", label: "Lessons" },
+  { href: "/videos", label: "Videos" },
+  { href: "/sources", label: "Sources" },
+  { href: "/contact", label: "Contact" },
+];
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path === href);
+---
+<!doctype html>
+<html lang="en-GB" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0F3260" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.remove("no-js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="LearnLink Foundation home">
+          <span class="brand__name">Learn<span>Link</span> Foundation</span>
+          <span class="brand__tag">Learn • Share • Empower</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li><a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-brand">LearnLink Foundation</p>
+            <p>Learn • Share • Empower</p>
+            <p>A student project for the Fundraising, Resource Mobilization and Development course.</p>
+          </div>
+          <nav aria-label="Footer">
+            <ul>
+              {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+            </ul>
+          </nav>
+          <div>
+            <p><strong style="color:#fff">Before you apply</strong></p>
+            <p>Funding windows, amounts and eligibility change. Always confirm the details on the donor’s own page.</p>
+          </div>
+        </div>
+        <p class="footer-bottom">© 2026 LearnLink Foundation · A student project · Verify details with each donor before applying.</p>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle");
+      const menu = document.getElementById("site-nav");
+      if (toggle && menu) {
+        const close = () => { menu.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); };
+        toggle.addEventListener("click", () => {
+          const open = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!open));
+          menu.classList.toggle("is-open", !open);
+          if (!open) menu.querySelector("a")?.focus();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { close(); toggle.focus(); }
+        });
+        window.matchMedia("(min-width: 1101px)").addEventListener("change", close);
+      }
+    </script>
+  </body>
+</html>
