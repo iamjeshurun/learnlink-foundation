@@ -1,12 +1,11 @@
 {
-  "_about": "APA 7 references for the LearnLink Foundation site. 'id' is the anchor used on /sources (e.g. /sources#unicef-ghana-2026a). 'cite' is the short in-text citation. 'html' is the formatted reference; italics use <em>. Do not add details that have not been checked.",
+  "_about": "APA 7 references. 'id' is the anchor on /sources; 'cite' is the in-text citation.",
   "published": [
     {
       "id": "adamba-2026",
       "cite": "Adamba et al., 2026",
       "html": "Adamba, C., Agbelie, I., Agyekum, M. W., &amp; Osei-Sefa, F. (2026, January 13). <em>Differentiated learning in Ghanaian basic schools project</em>. Legon Centre for Education Research and Policy, University of Ghana.",
-      "url": "https://lecerp.ug.edu.gh/node/157",
-      "note": "Reports 2016 National Education Assessment (NEA) results. Cited in the group's draft as LECERP (n.d.); authors and date taken from the page."
+      "url": "https://lecerp.ug.edu.gh/node/157"
     },
     {
       "id": "npos-registration",
@@ -51,14 +50,13 @@
     {
       "id": "bandim-2026",
       "cite": "Bandim, 2026",
-      "html": "Bandim, R. (2026, November 13). <em>Overview: Funding landscape</em> [Guest presentation to the LearnLink Foundation student group, recorded online meeting]. Pencils of Promise Ghana.",
-      "url": "/videos#presentation",
-      "note": "Speaker name and title as shown on the meeting recording and slide file name. The full recording is on the Videos page."
+      "html": "Bandim, R. (2026, November 13). <em>Overview: Funding landscape</em> [Guest presentation to LearnLink Foundation, recorded online meeting]. Pencils of Promise Ghana.",
+      "url": "/videos#presentation"
     },
     {
       "id": "learnlink-2026",
-      "cite": "LearnLink Foundation student group, 2026",
-      "html": "LearnLink Foundation student group. (2026). <em>Donor database: 25 learning-outcomes funders (10:10:5)</em> [Unpublished student research]. Fundraising, Resource Mobilization and Development course.",
+      "cite": "LearnLink Foundation, 2026",
+      "html": "LearnLink Foundation. (2026). <em>Donor database: 25 learning-outcomes funders (10:10:5)</em> [Unpublished research].",
       "url": "/donors"
     }
   ]

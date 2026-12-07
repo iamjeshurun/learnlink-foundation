@@ -24,14 +24,10 @@ const checkedDate = new Date(data.lastChecked + "T12:00:00Z").toLocaleDateString
   </header>
 
   <section class="section section--cream start" aria-labelledby="start-heading">
-    <div class="container start__inner">
+    <div class="container">
       <div class="prose">
         <h2 id="start-heading">Where to start</h2>
-        <p>Small NGOs and schools usually do best with funders that accept direct proposals, such as Ghana School Aid, the U.S. Embassy Self-Help Program, KGL Foundation and Ardent Africa. Many bilateral and multilateral funds work only through governments or partners. Use the <strong>Direct apply</strong> filter to see the funders you can approach yourself.</p>
-      </div>
-      <div class="card start__card">
-        <h3>How we checked</h3>
-        <p>The group researched these funders <Cite id="learnlink-2026" />. On {checkedDate} we opened every official link and labelled it by what it actually offers. A working link does not mean a call is open. Always confirm deadlines and eligibility with the funder.</p>
+        <p>Small NGOs and schools usually do best with funders that accept direct proposals, such as Ghana School Aid, the U.S. Embassy Self-Help Program, KGL Foundation and Ardent Africa. Many bilateral and multilateral funds work only through governments or partners. Use the <strong>Direct Apply</strong> filter to see the funders you can approach yourself. Always confirm deadlines and eligibility with the funder before you apply.</p>
       </div>
     </div>
   </section>
@@ -109,10 +105,9 @@ const checkedDate = new Date(data.lastChecked + "T12:00:00Z").toLocaleDateString
                     <div><dt>Why it matters for learning in Ghana</dt><dd>{x.relevance}</dd></div>
                     <div><dt>Funding type</dt><dd>{x.fundingType}</dd></div>
                     {x.amount && <div><dt>Amount</dt><dd>{x.amount}</dd></div>}
-                    <div><dt>Status when checked</dt><dd>{x.status}</dd></div>
+                    <div><dt>Status</dt><dd>{x.status}</dd></div>
                   </dl>
-                  {x.flag && <p class="flag"><strong>Note:</strong> {x.flag}. The group is confirming whether to merge these entries.</p>}
-                  <p class="checked">{x.checked}{x.suppliedUrl && <> Originally supplied link: <span class="url">{x.suppliedUrl}</span>.</>}</p>
+                  <p class="checked">{x.checked}</p>
                 </article>
               </li>
             ))}

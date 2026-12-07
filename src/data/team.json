@@ -1,5 +1,5 @@
 {
-  "_about": "Student team profiles. Photos supplied by the group in the website moodboard. Keep bios to the group's own wording where possible.",
+  "_about": "Team profiles shown on the home page.",
   "members": [
     {
       "id": "loretta",
@@ -13,7 +13,7 @@
       "name": "Kellen",
       "role": "Grants Manager",
       "photo": "/images/team/kellen.jpg",
-      "bio": "Kellen leads the donor directory, identifying donors relevant to deprived basic schools in Ghana and sorting them into traditional, informal/non-traditional and multilateral categories. Kellen checks each donor for evidence of past giving in Ghana, assigns fit ratings with a one-line reason and makes sure every entry is dated and sourced."
+      "bio": "Kellen leads the donor directory. She identifies donors relevant to deprived basic schools in Ghana and sorts them into traditional, informal/non-traditional and multilateral categories. She checks each donor for evidence of past giving in Ghana, assigns fit ratings with a one-line reason and makes sure every entry is dated and sourced."
     },
     {
       "id": "patience",

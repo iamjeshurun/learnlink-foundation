@@ -10,12 +10,12 @@ const portals = [...data.donors].sort((a, b) => (a.refAuthor + a.refTitle).local
 const checked = new Date(data.lastChecked + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const isExternal = (u: string) => /^https?:/.test(u);
 ---
-<Base title="Sources" description="APA 7 reference list for the LearnLink Foundation site: learning-outcomes evidence, Ghanaian regulation, donor portals, and the group's unpublished research and guest presentation.">
+<Base title="Sources" description="APA 7 reference list for the LearnLink Foundation site: learning-outcomes evidence, Ghanaian regulation, donor portals, LearnLink research and the guest presentation.">
   <header class="page-hero">
     <div class="container">
       <p class="eyebrow">Sources</p>
       <h1>Sources</h1>
-      <p class="lede">Every figure on this site links here. References follow APA 7th edition. Published sources are listed separately from the group’s own unpublished research.</p>
+      <p class="lede">References for every figure on this site, in APA 7th edition style.</p>
     </div>
   </header>
 
@@ -35,8 +35,7 @@ const isExternal = (u: string) => /^https?:/.test(u);
 
   <section class="section section--cream" aria-labelledby="unpub-heading">
     <div class="container prose">
-      <h2 id="unpub-heading">Unpublished student research and guest materials</h2>
-      <p>These sources were produced for, or presented to, the student group. They have not been published elsewhere.</p>
+      <h2 id="unpub-heading">Unpublished research and guest materials</h2>
       <ol class="refs" role="list">
         {unpublished.map((r) => (
           <li id={r.id} tabindex="-1">
@@ -51,11 +50,11 @@ const isExternal = (u: string) => /^https?:/.test(u);
   <section class="section" aria-labelledby="portal-heading">
     <div class="container prose">
       <h2 id="portal-heading">Donor portals</h2>
-      <p>Official pages for the 25 funders in the <a href="/donors">Donor Directory</a>. Each page was opened on {checked}; the retrieval date is shown because these pages change.</p>
+      <p>Official pages for the 25 funders in the <a href="/donors">Donor Directory</a>.</p>
       <ol class="refs refs--compact" role="list" id="donor-portals">
         {portals.map((x) => (
           <li>
-            <p>{x.refAuthor}. (n.d.). <em>{x.refTitle}</em>. Retrieved {checked}, from <a href={x.link.url} class="ref-url" target="_blank" rel="noopener">{x.link.url}</a> <span class="note">— <a href={`/donors#donor-${x.no}`}>directory entry {x.no}</a></span></p>
+            <p>{x.refAuthor}. (n.d.). <em>{x.refTitle}</em>. Retrieved {x.no === 3 ? "7 December 2026" : checked}, from <a href={x.link.url} class="ref-url" target="_blank" rel="noopener">{x.link.url}</a> <span class="note">— <a href={`/donors#donor-${x.no}`}>directory entry {x.no}</a></span></p>
           </li>
         ))}
       </ol>

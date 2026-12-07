@@ -12,7 +12,7 @@ const fmt = (s: number) => {
     <div class="container">
       <p class="eyebrow">Share · Videos</p>
       <h1>Hear it from the field</h1>
-      <p class="lede">The full recording of the guest presentation to the LearnLink Foundation group by Raphael Bandim, Programmes Manager at Pencils of Promise Ghana.</p>
+      <p class="lede">The full recording of the guest presentation to LearnLink Foundation by Raphael Bandim, Programmes Manager at Pencils of Promise Ghana.</p>
     </div>
   </header>
 
@@ -34,7 +34,6 @@ const fmt = (s: number) => {
           </video>
         </div>
         <p class="file-link"><a href={video.src}>Open video file</a> <span class="note">(MP4, {video.sizeLabel}; plays in your browser)</span></p>
-        <p class="note">The recording is an online meeting. Slides appear on screen with the speaker’s camera alongside; attendees’ display names may be visible.</p>
       </div>
 
       <aside class="summary" aria-labelledby="summary-heading">
@@ -42,7 +41,7 @@ const fmt = (s: number) => {
         <div id="video-summary">
           {video.summary.map((p) => <p>{p}</p>)}
         </div>
-        <p class="note">Summary written by the LearnLink group from the recording <Cite id="bandim-2026" />.</p>
+        <p class="note">Source: <Cite id="bandim-2026" /></p>
       </aside>
     </div>
   </section>
@@ -50,7 +49,6 @@ const fmt = (s: number) => {
   <section class="section section--sky" aria-labelledby="chapters-heading">
     <div class="container">
       <h2 id="chapters-heading">Jump to a section</h2>
-      <p class="prose">Select a time to move the player there. Times are approximate.</p>
       <ol class="chapters" role="list">
         {video.chapters.map((c) => (
           <li>

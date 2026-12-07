@@ -4,7 +4,7 @@ import team from "../data/team.json";
 import donorData from "../data/donors.json";
 const total = donorData.donors.length;
 ---
-<Base title="Home" description="A free guide for organisations improving learning outcomes in deprived communities in Ghana: the learning challenge, 25 researched funders, lessons from Pencils of Promise Ghana, and practical fundraising tips.">
+<Base title="Home" description="A free guide for organisations improving learning outcomes in deprived communities in Ghana: the learning challenge, 25 funders, lessons from Pencils of Promise Ghana, and practical fundraising tips.">
   <section class="hero">
     <div class="container hero__inner">
       <div class="hero__text">
@@ -27,8 +27,8 @@ const total = donorData.donors.length;
     <div class="container split">
       <div class="prose">
         <p class="eyebrow">About us</p>
-        <h2 id="about-heading">A student project with a practical purpose</h2>
-        <p>LearnLink Foundation is a student project created for the <strong>Fundraising, Resource Mobilization and Development</strong> course. We researched who funds basic education in Ghana, assembled {total} funders linked to learning outcomes, and invited Pencils of Promise Ghana to share how fundraising works in practice.</p>
+        <h2 id="about-heading">About LearnLink Foundation</h2>
+        <p>LearnLink Foundation links organisations improving learning in deprived communities in Ghana with the donors whose priorities match theirs. We researched who funds basic education in Ghana, gathered {total} funders linked to learning outcomes, and learned from Pencils of Promise Ghana how fundraising works in practice.</p>
         <p>LearnLink is not a registered charity and does not raise or hold money. Use it as a starting point, then confirm every detail with the donor.</p>
       </div>
       <aside class="card card--cream" aria-labelledby="use-heading">
@@ -43,27 +43,69 @@ const total = donorData.donors.length;
     </div>
   </section>
 
-  <section class="section section--sky" aria-labelledby="amv-heading">
+  <section class="section section--sky" aria-labelledby="mv-heading">
     <div class="container">
-      <h2 id="amv-heading" class="visually-hidden">Aim, mission and vision</h2>
-      <div class="grid grid--3">
+      <p class="eyebrow">Our mission and vision</p>
+      <h2 id="mv-heading">What we work towards</h2>
+      <div class="grid grid--2">
         <article class="card card--accent">
-          <h3>Our aim</h3>
-          <p>To help organisations working on learning outcomes in deprived communities in Ghana find and approach suitable funders.</p>
-        </article>
-        <article class="card card--accent">
-          <h3>Our mission</h3>
+          <h3>Mission</h3>
           <p>To connect organisations that improve learning in deprived communities with donors whose priorities match theirs, through clear, honest and usable information.</p>
         </article>
         <article class="card card--accent">
-          <h3>Our vision</h3>
+          <h3>Vision</h3>
           <p>Every child in a deprived community learns to read, write and count, because the organisations serving them can reach the funding they need.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="does-heading">
+  <section class="section" aria-labelledby="why-heading">
+    <div class="container prose">
+      <h2 id="why-heading">Why this matters</h2>
+      <p class="lede">Ghana has largely solved access to school, but learning has not followed. The small organisations closest to the problem often struggle to find the right funder or to meet donor requirements. LearnLink closes part of that gap with information: who funds what, who can apply, and where to go.</p>
+    </div>
+  </section>
+
+  <section class="section section--cream" aria-labelledby="values-heading">
+    <div class="container">
+      <h2 id="values-heading">Our values</h2>
+      <dl class="values">
+        <div><dt>Evidence</dt><dd>Every figure is cited, so you can check it.</dd></div>
+        <div><dt>Clarity</dt><dd>Plain language and no jargon.</dd></div>
+        <div><dt>Transparency</dt><dd>We say what we do not know and when we last checked.</dd></div>
+        <div><dt>Dignity</dt><dd>We speak about children and communities with respect.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="serve-heading">
+    <div class="container">
+      <div class="grid grid--2">
+        <div>
+          <h2 id="serve-heading">Who we serve</h2>
+          <ul class="ticks">
+            <li><strong>NGOs and community groups</strong> looking for funding for learning in deprived basic schools.</li>
+            <li><strong>Donors and CSR teams</strong> looking for credible organisations to support.</li>
+            <li><strong>Students and researchers</strong> studying fundraising for education in Ghana.</li>
+          </ul>
+        </div>
+        <div>
+          <h2 id="commit-heading">Our commitments</h2>
+          <ul class="ticks">
+            <li>We link only to official donor pages.</li>
+            <li>We never publish personal phone numbers or emails.</li>
+            <li>We tell you to confirm priorities and deadlines with each donor before you apply.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="btn-row center-cta">
+        <a class="btn btn--primary" href="/donors">Browse the donor directory</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sky" aria-labelledby="does-heading">
     <div class="container">
       <p class="eyebrow">Our objectives</p>
       <h2 id="does-heading">What this site does</h2>
@@ -76,23 +118,10 @@ const total = donorData.donors.length;
     </div>
   </section>
 
-  <section class="section section--cream" aria-labelledby="values-heading">
-    <div class="container">
-      <h2 id="values-heading">Our values</h2>
-      <dl class="values">
-        <div><dt>Evidence</dt><dd>We cite our sources.</dd></div>
-        <div><dt>Clarity</dt><dd>Plain language, no jargon.</dd></div>
-        <div><dt>Transparency</dt><dd>We say what we do not know.</dd></div>
-        <div><dt>Dignity</dt><dd>Respectful words and images of children and communities.</dd></div>
-      </dl>
-    </div>
-  </section>
-
   <section class="section" aria-labelledby="team-heading">
     <div class="container">
       <p class="eyebrow">Meet the team</p>
-      <h2 id="team-heading">The students behind LearnLink</h2>
-      <p class="prose">Each member led one part of the research and writing.</p>
+      <h2 id="team-heading">The LearnLink team</h2>
       <ul class="team" role="list">
         {team.members.map((m) => (
           <li class="team__card">
@@ -105,7 +134,6 @@ const total = donorData.donors.length;
           </li>
         ))}
       </ul>
-      <p class="note">Team photographs supplied by the team members.</p>
     </div>
   </section>
 </Base>
@@ -125,6 +153,10 @@ const total = donorData.donors.length;
   .values div { background: var(--white); border-radius: var(--radius); padding: 1.1rem 1.25rem; border-left: 5px solid var(--navy); }
   .values dt { font-family: var(--font-head); font-weight: 700; color: var(--navy); font-size: 1.1rem; }
   .values dd { margin: 0.25rem 0 0; }
+  .ticks { list-style: none; padding: 0; margin: 0; }
+  .ticks li { position: relative; padding-left: 1.9rem; margin-bottom: 0.7rem; }
+  .ticks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #b35400; font-weight: 800; }
+  .center-cta { margin-top: 2rem; }
   .team { list-style: none; padding: 0; margin: 1.5rem 0 1rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
   .team li + li { margin-top: 0; }
   .team__card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
