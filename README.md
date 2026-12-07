@@ -64,7 +64,7 @@ The repository includes `render.yaml`, a Render Blueprint.
 | Publish directory | `dist` |
 | Environment | `NODE_VERSION=24` |
 
-The live site (https://learnlink-foundation.onrender.com) was created as a **Static Site** from this repository's public URL with the settings above. Render does not auto-deploy public-URL repositories, so after pushing to `main`, open the service in the Render Dashboard and choose **Manual Deploy → Deploy latest commit**. (Connecting the repo through Render's GitHub app, or using **New → Blueprint** with `render.yaml`, enables automatic deploys.)
+The live site is https://learnlink-foundation.onrender.com. Render's GitHub app has access to this repository and Auto-Deploy is set to **On Commit**, so every push to `main` rebuilds and republishes the site within a few minutes. To deploy by hand, open the service in the Render Dashboard and choose **Manual Deploy → Deploy latest commit**.
 
 Each page builds to `<route>/index.html`, so `/donors` and `/donors/` both open directly and survive a refresh.
 
