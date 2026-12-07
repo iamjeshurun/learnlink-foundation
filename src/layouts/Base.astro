@@ -16,9 +16,9 @@ const nav = [
   { href: "/", label: "Home" },
   { href: "/challenge", label: "The Challenge" },
   { href: "/donors", label: "Donor Directory" },
-  { href: "/featured", label: "Featured Org" },
-  { href: "/lessons", label: "Lessons" },
   { href: "/videos", label: "Videos" },
+  { href: "/lessons", label: "Lessons" },
+  { href: "/featured", label: "Featured Org" },
   { href: "/sources", label: "Sources" },
   { href: "/contact", label: "Contact" },
 ];
@@ -43,10 +43,14 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path === href
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/" aria-label="LearnLink Foundation home">
-          <span class="brand__name">Learn<span>Link</span> Foundation</span>
-          <span class="brand__tag">Learn • Share • Empower</span>
-        </a>
+        <div class="brand">
+          <a class="brand__logo brand__logo--ll" href="/">
+            <img src="/images/learnlink-logo.jpg" width="610" height="185" alt="LearnLink Foundation home" />
+          </a>
+          <a class="brand__logo brand__logo--unimac" href="https://unimac.edu.gh/" target="_blank" rel="noopener">
+            <img src="/images/unimac-logo.jpg" width="573" height="435" alt="University of Media, Arts and Communication (UniMAC) website" />
+          </a>
+        </div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="nav-toggle__bars" aria-hidden="true"></span>
           <span>Menu</span>
@@ -83,7 +87,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path === href
             <p>Funding windows, amounts and eligibility change. Always confirm the details on the donor’s own page.</p>
           </div>
         </div>
-        <p class="footer-bottom">© 2026 LearnLink Foundation · A student project · Verify details with each donor before applying.</p>
+        <p class="footer-bottom">© 2026 LearnLink Foundation · A project of UniMAC-IJ · A student project · Verify details with each donor before applying.</p>
       </div>
     </footer>
 

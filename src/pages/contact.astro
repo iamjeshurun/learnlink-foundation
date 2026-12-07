@@ -5,7 +5,7 @@ const phoneDisplay = "+233 55 771 0801";
 const phoneTel = "+233557710801";
 const whatsapp = "https://wa.me/233557710801";
 ---
-<Base title="Contact" description="Contact LearnLink Foundation by email, phone or WhatsApp.">
+<Base title="Contact" description="Contact LearnLink Foundation by email, phone or WhatsApp, or reach UniMAC Institute of Journalism.">
   <header class="page-hero">
     <div class="container">
       <p class="eyebrow">Contact</p>
@@ -31,6 +31,16 @@ const whatsapp = "https://wa.me/233557710801";
           <p><a href={whatsapp} target="_blank" rel="noopener">{phoneDisplay}<span class="visually-hidden"> (opens WhatsApp)</span></a></p>
         </li>
       </ul>
+
+      <h2 id="school-heading">Our school</h2>
+      <dl class="school card">
+        <div><dt>Physical location</dt><dd>UniMAC Institute of Journalism (UniMAC-IJ)</dd></div>
+        <div><dt>Postal address</dt><dd>Post Office Box GP 667, Accra</dd></div>
+        <div><dt>Telephone</dt><dd><a href="tel:+233302228336">(+233) 302 228 336</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@unimac.edu.gh">info@unimac.edu.gh</a></dd></div>
+        <div><dt>Website</dt><dd><a href="https://unimac.edu.gh/" target="_blank" rel="noopener">https://unimac.edu.gh/</a></dd></div>
+      </dl>
+
       <p class="prose">For questions about a specific funder’s deadlines or eligibility, please contact that funder directly through the official link in the <a href="/donors">Donor Directory</a>.</p>
     </div>
   </section>
@@ -39,5 +49,11 @@ const whatsapp = "https://wa.me/233557710801";
 <style>
   .contact-list { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .contact-list li + li { margin-top: 0; }
+  .school { margin: 1rem 0 2rem; max-width: 760px; }
+  .school div { display: grid; grid-template-columns: 10rem 1fr; gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+  .school div:last-child { border-bottom: 0; }
+  .school dt { font-weight: 700; color: var(--navy); }
+  .school dd { margin: 0; word-break: break-word; }
+  @media (max-width: 520px) { .school div { grid-template-columns: 1fr; gap: 0.15rem; } }
   .contact-list p { font-size: 1.15rem; font-weight: 700; margin: 0; word-break: break-word; }
 </style>

@@ -82,11 +82,12 @@ a:hover { color: #000; text-decoration-color: var(--navy); }
 /* Header */
 .site-header { background: var(--navy); color: var(--white); position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 0 var(--orange); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
-.brand { display: flex; flex-direction: column; text-decoration: none; color: var(--white); line-height: 1.15; }
-.brand:hover { color: var(--white); }
-.brand__name { font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; }
-.brand__name span { color: var(--orange); }
-.brand__tag { font-size: 0.78rem; letter-spacing: 0.06em; color: #c8d5e8; }
+.brand { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+.brand__logo { display: block; border-radius: 6px; overflow: hidden; line-height: 0; }
+.brand__logo img { display: block; height: 3.1rem; width: auto; }
+.brand__logo--unimac { background: #fff; padding: 0.2rem 0.35rem; }
+.brand__logo--unimac img { height: 2.7rem; }
+@media (max-width: 400px) { .brand__logo img { height: 2.6rem; } .brand__logo--unimac img { height: 2.2rem; } }
 .nav-toggle {
   display: none; align-items: center; gap: 0.5rem;
   background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.6);
@@ -181,3 +182,7 @@ a:hover { color: #000; text-decoration-color: var(--navy); }
   .compare td { background: var(--white); }
   .compare td::before { content: attr(data-label); display: block; font-weight: 700; color: var(--navy); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
 }
+
+/* UniMAC affiliation line under the home banner */
+.affiliation { background: var(--cream); border-bottom: 1px solid var(--line); }
+.affiliation p { margin: 0 auto; padding-block: 0.9rem; font-size: 0.98rem; }
